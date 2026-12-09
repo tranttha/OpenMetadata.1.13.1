@@ -150,7 +150,7 @@ public class BasicAuthenticator implements AuthenticatorHandler {
         userRepository.get(
             null, emailVerificationToken.getUserId(), userRepository.getFieldsWithUserAuth("*"));
     if (Boolean.TRUE.equals(registeredUser.getIsEmailVerified())) {
-      LOG.info("User [{}] already registered.", emailToken);
+      LOG.info("User [{}] already registered.", registeredUser.getId());
       return;
     }
 
@@ -182,7 +182,7 @@ public class BasicAuthenticator implements AuthenticatorHandler {
       UUID mailVerificationToken = UUID.randomUUID();
       EmailVerificationToken emailVerificationToken =
           TokenUtil.getEmailVerificationToken(user.getId(), mailVerificationToken);
-      LOG.info("Generated Email verification token [{}]", mailVerificationToken);
+      LOG.info("Generated email verification token for user [{}]", user.getId());
       String emailVerificationLink =
           String.format(
               "%s/users/registrationConfirmation?user=%s&token=%s",
@@ -206,7 +206,7 @@ public class BasicAuthenticator implements AuthenticatorHandler {
     UUID mailVerificationToken = UUID.randomUUID();
     PasswordResetToken resetToken =
         TokenUtil.getPasswordResetToken(user.getId(), mailVerificationToken);
-    LOG.info("Generated Password Reset verification token [{}]", mailVerificationToken);
+    LOG.info("Generated password reset token for user [{}]", user.getId());
     String passwordResetLink =
         String.format(
             "%s/users/password/reset?user=%s&token=%s",
